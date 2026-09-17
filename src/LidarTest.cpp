@@ -142,6 +142,7 @@ void LidarTest::initLidar()
 		printf("LidarTest: Factory Info:%s\n", device.getFactoryInfo().c_str());
 		printf("LidarTest: Lidar model:%s\n", device.getLidarModel().c_str());
 		printf("LidarTest: Firmware Version:%s\n", device.getFirmwareVersion().c_str());
+		printf("LidarTest: Hardware Version:%s\n", device.getHardwareVersion().c_str());
 
 	}
 	

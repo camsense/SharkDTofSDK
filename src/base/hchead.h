@@ -15,7 +15,7 @@
 
 namespace CamsenseDTOF {
 
-#define SDK_VER                    (char*)"V3.3.5"
+#define SDK_VER                    (char*)"V3.3.7"
 
 #define SHARK_ENABLE               1
 

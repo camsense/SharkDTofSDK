@@ -985,7 +985,7 @@ bool HCLidar::getNewSNInfo(std::vector<UCHAR>& lstBuff)
 
 
 			//m_bHadID = true;
-
+				
 
 			memcpy(&m_sPackUID, &sNewInfo, sizeof(tsSDKSN));
 
@@ -1109,6 +1109,11 @@ bool HCLidar::getNewSNInfo(std::vector<UCHAR>& lstBuff)
 
 
 			//m_bHadID = true;
+			memset(chTemp, 0, 128);
+			sprintf(chTemp, "%02X.%02X.%02X.%02X",
+				sPNA3.u8HardVer[0], sPNA3.u8HardVer[1], sPNA3.u8HardVer[2], sPNA3.u8HardVer[3]);
+
+			m_strHardwareVer = chTemp;
 
 			//memcpy(&m_sPackUID, &sPNA3, sizeof(tsSDKPNA3SN));
 
@@ -1199,7 +1204,11 @@ bool HCLidar::getNewSNInfo(std::vector<UCHAR>& lstBuff)
 
 
 			//m_bHadID = true;
+			memset(chTemp, 0, 128);
+			sprintf(chTemp, "%02X.%02X.%02X.%02X",
+				sNewInfo.u8HardVer[0], sNewInfo.u8HardVer[1], sNewInfo.u8HardVer[2], sNewInfo.u8HardVer[3]);
 
+			m_strHardwareVer = chTemp;
 
 
 			memcpy(&m_sPackUID, &sNewInfo, sizeof(tsSDKSN));
