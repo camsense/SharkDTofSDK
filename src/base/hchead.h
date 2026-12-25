@@ -15,7 +15,7 @@
 
 namespace CamsenseDTOF {
 
-#define SDK_VER                    (char*)"V3.3.7"
+#define SDK_VER                    (char*)"V3.3.8"
 
 #define SHARK_ENABLE               1
 
@@ -410,8 +410,8 @@ namespace CamsenseDTOF {
 		UCHAR        u8HardVer[4];
 		UINT16       u16Ang;
 		UCHAR        u8Direction;
-		UCHAR        u8AngleCorrection;
-		UCHAR        u8Reserve3[4];
+		//UCHAR        u8AngleCorrection;
+		UCHAR        u8Reserve3[5];
 		UCHAR        u8SN[27];
 	}tsSDKPNA3SN;
 

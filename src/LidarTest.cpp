@@ -90,7 +90,7 @@ void LidarTest::initLidar()
 	int iBaud = 230400;
 
 #ifdef _WIN32
-	rtn = device.initialize("//./com5", iBaud, "PNAS" );                     // For windows OS
+	rtn = device.initialize("//./com73", iBaud, "PNAS" );                     // For windows OS
 #else
 	std::string strPort = "/dev/ttyUSB" + std::to_string(iPort);
 	rtn = device.initialize(strPort.c_str(),  iBaud,  "PNAS" );               // For Linux OS

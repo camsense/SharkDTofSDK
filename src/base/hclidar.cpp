@@ -1068,7 +1068,12 @@ bool HCLidar::getNewSNInfo(std::vector<UCHAR>& lstBuff)
 
 			memset(chTemp, 0, 128);
 
-			sprintf(chTemp, "%c%c%c%c%c%c%c%c%c%c%c%c%c%c%c%c%c%c%c%c%c%c%c%c%c%c%c",
+			sprintf(chTemp, "%c%c%c%c%c%c%c%c%c%c%c%c%c%c%c%c%c%c%c%c%c%c%c%c%c%c%c%c%c%c%c%c",
+				sPNA3.u8Reserve3[0],
+				sPNA3.u8Reserve3[1],
+				sPNA3.u8Reserve3[2],
+				sPNA3.u8Reserve3[3],
+				sPNA3.u8Reserve3[4],
 				sPNA3.u8SN[0],
 				sPNA3.u8SN[1],
 				sPNA3.u8SN[2],
@@ -1098,7 +1103,7 @@ bool HCLidar::getNewSNInfo(std::vector<UCHAR>& lstBuff)
 				sPNA3.u8SN[26]);
 
 
-			LOG_INFO("Get 27byte SN:%s\n", chTemp);
+			LOG_INFO("Get 32byte SN:%s\n", chTemp);
 			m_strDevID = chTemp;
 
 			memset(chTemp, 0, 128);
@@ -1267,9 +1272,20 @@ bool HCLidar::getMCUCmd(std::vector<UCHAR>& lstBuff)
                     }*/
                     checkSharkBlocked();
                 }
+				else if (sBlockMessage.u8Code == 0x02)
+				{
+					setReadCharsError(ERR_LIDAR_ELECTRIC_SLOW);
+				}
+				else if (sBlockMessage.u8Code == 0x03)
+				{
+					setReadCharsError(ERR_LIDAR_ELECTRIC_RESTORE);
+				}
+				else if (sBlockMessage.u8Code == 0x04)
+				{
+					setReadCharsError(ERR_LIDAR_ELECTRIC_QUICK);
+				}
                 else
                 {
-
 					LOG_INFO("MCU message <Lidar reboot>\n");
                     /*if(m_iLastErrorCode != ERR_REBOOT_LIDAR)
                         setReadCharsError(ERR_REBOOT_LIDAR);*/

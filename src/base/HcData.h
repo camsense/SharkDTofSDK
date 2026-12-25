@@ -181,6 +181,12 @@ namespace CamsenseDTOF {
 		ERR_LIDAR_VOLTAGE = -3008,// Lidar voltage error, 5s no ID,no dist data
 		ERR_LIDAR_PD_CURRENT = -3009,// Lidar current error, speed ok,FPS ok, no valid pointclouds
 		ERR_LIDAR_CHANGE_SPEED = -3010,// Lidar change speed timeout,
+
+		//electric current
+		ERR_LIDAR_ELECTRIC_SLOW = -4001,	//electric current slow report
+		ERR_LIDAR_ELECTRIC_RESTORE = -4002,	//electric current restore
+		ERR_LIDAR_ELECTRIC_QUICK = -4003,	//electric current quick report
+
 	};
 
 
